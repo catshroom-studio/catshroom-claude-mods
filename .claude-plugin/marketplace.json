@@ -1,0 +1,22 @@
+{
+  "name": "catshroom-claude-mods",
+  "owner": { "name": "Studio Catshroom" },
+  "description": "Mods do Studio Catshroom para o Claude Code: painel de sessões, temas e aquecedor de cache.",
+  "plugins": [
+    {
+      "name": "sessoes-visuais",
+      "source": "./sessoes-visuais",
+      "description": "Painel Sessões: processando, aguardando você, cache quente, frias e arquivadas; clique para abrir, menu para gerenciar."
+    },
+    {
+      "name": "tema-catshroom",
+      "source": "./tema-catshroom",
+      "description": "Temas do App e da Loja Catshroom; troque com /tema-catshroom."
+    },
+    {
+      "name": "CacheWarmer",
+      "source": "./CacheWarmer",
+      "description": "Aquecedor de cache: mantém o cache da sessão quente com pings curtos; liga e desliga pelo painel Sessões."
+    }
+  ]
+}

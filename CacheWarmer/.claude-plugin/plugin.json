@@ -1,0 +1,17 @@
+{
+  "name": "CacheWarmer",
+  "version": "0.6.1",
+  "description": "Hora de expiracao do cache de prompt e aquecedor de cache (liga/desliga) acima do prompt.",
+  "userConfig": {
+    "ttlMinutos": {
+      "type": "string",
+      "title": "Duracao do cache (min)",
+      "description": "5 = padrao do Claude Code; 60 = sessoes com cache de 1 hora.",
+      "default": "60",
+      "options": [
+        "5",
+        "60"
+      ]
+    }
+  }
+}

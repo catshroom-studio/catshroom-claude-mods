@@ -1,0 +1,6 @@
+{
+  "name": "sessoes-visuais",
+  "version": "0.1.0",
+  "description": "Painel com todas as sessões: processando (animado), aguardando você, cache quente com contagem regressiva e frias.",
+  "types": "./types/index.d.ts"
+}
