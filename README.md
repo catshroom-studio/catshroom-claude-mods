@@ -10,23 +10,15 @@ Três mods para o app de desktop do Claude Code (aba Code). Instale só os que q
 
 ## Instalar
 
-Este repositório é **privado**: você precisa ter sido convidado no GitHub e ter o GitHub configurado no seu computador (uma chave SSH, ou `gh auth login` seguido de `gh auth setup-git`). A instalação não pede senha.
-
-**No app de desktop** (onde `/plugin` não funciona): clique em **+** ao lado da caixa de mensagem, depois **Plugins**, **Add marketplace** com `catshroom-studio/catshroom-claude-mods`, e então **Add plugin** para cada mod.
-
-**Num terminal**, com o Claude Code aberto:
+Peça ao seu Claude Code para rodar este comando (ou rode você num terminal):
 
 ```
-/plugin install sessoes-visuais --marketplace catshroom-studio/catshroom-claude-mods
+claude plugin marketplace add catshroom-studio/catshroom-claude-mods; claude plugin install sessoes-visuais@catshroom-claude-mods --scope user; claude plugin install tema-catshroom@catshroom-claude-mods --scope user; claude plugin install CacheWarmer@catshroom-claude-mods --scope user
 ```
 
-**Num shell:**
+Depois rode `/reload-plugins` nas sessões já abertas (as novas já começam com os mods). Para instalar só alguns, apague do comando as partes `claude plugin install ...` dos que não quiser.
 
-```
-claude plugin install sessoes-visuais --marketplace catshroom-studio/catshroom-claude-mods
-```
-
-Troque `sessoes-visuais` por `tema-catshroom` ou `CacheWarmer` para os outros. Responda `y` para adicionar o marketplace e escolha o escopo de usuário, para valer em todas as sessões. Depois rode `/reload-plugins` nas sessões já abertas.
+**No app de desktop, sem terminal:** clique em **+** ao lado da caixa de mensagem, **Plugins**, **Add marketplace** com `catshroom-studio/catshroom-claude-mods`, e **Add plugin** para cada mod.
 
 ## Comandos
 
