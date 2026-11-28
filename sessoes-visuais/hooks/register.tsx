@@ -262,12 +262,6 @@ const HERE_LINE = '#a78bfa' // dashed outline around the active session's row
 // SVG frame cannot be stretched to the row: an SVG image with no fixed size is
 // drawn at 300x150), so it is a solid round lilac line there; the terminal draws
 // its own dashed border.
-// A map pin after the title: "you are here".
-const PIN_SVG =
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14 16" width="12" height="14">' +
-  '<path d="M7 15s5-4.6 5-8.6A5 5 0 0 0 2 6.4C2 10.4 7 15 7 15z" fill="#a78bfa"/>' +
-  '<circle cx="7" cy="6.4" r="1.9" fill="#fff"/>' +
-  '</svg>'
 
 // A decision waits on the person: the one state that asks for their action, so
 // the one that may call for attention. A pink "?" badge sends out a soft ring that
@@ -978,7 +972,6 @@ export const register: Register = on => {
       ) : (
         el
       )
-    const pin = () => (Svg ? <Svg source={PIN_SVG} alt="sessão atual" width={12} height={14} /> : <Text color={HERE_LINE}>📍</Text>)
     const chip = (v: SessionView, children: RenderChildren) =>
       v.link && !v.isCurrent ? (
         <Button key={`faixa-${v.id}`} plain onPress={() => open(v.link ?? '', v.id)}>
@@ -987,11 +980,6 @@ export const register: Register = on => {
             {isOpening(v.id) ? <Text dimColor> ↗ abrindo…</Text> : null}
           </Text>
         </Button>
-      ) : v.isCurrent ? (
-        <Box flexDirection="row" gap={1} alignItems="center">
-          <Text>{children}</Text>
-          {pin()}
-        </Box>
       ) : (
         <Text>{children}</Text>
       )
@@ -1014,7 +1002,6 @@ export const register: Register = on => {
               </Box>
             ) : null}
           </Box>
-          {v.isCurrent ? pin() : null}
           {isOpening(v.id) ? <Text dimColor>↗ abrindo…</Text> : null}
         </Box>
       )
@@ -1096,7 +1083,6 @@ export const register: Register = on => {
       ) : (
         el
       )
-    const pin = () => (Svg ? <Svg source={PIN_SVG} alt="sessão atual" width={12} height={14} /> : <Text color={HERE_LINE}>📍</Text>)
     const list = await read($, sessionsAtom)
 
     // A click on a session's title opens that session in the desktop app, by its
@@ -1124,11 +1110,6 @@ export const register: Register = on => {
             {isOpening(v.id) ? <Text dimColor> ↗ abrindo…</Text> : null}
           </Text>
         </Button>
-      ) : v.isCurrent ? (
-        <Box flexDirection="row" gap={1} alignItems="center">
-          <Text {...props}>{children}</Text>
-          {pin()}
-        </Box>
       ) : (
         <Text {...props}>{children}</Text>
       )
@@ -1153,7 +1134,6 @@ export const register: Register = on => {
               </Box>
             ) : null}
           </Box>
-          {v.isCurrent ? pin() : null}
           {tag ? <Text dimColor>{tag.trim()}</Text> : null}
           {isOpening(v.id) ? <Text dimColor>↗ abrindo…</Text> : null}
         </Box>

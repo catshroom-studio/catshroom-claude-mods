@@ -663,7 +663,7 @@ test('a warm session cools in colour: amber with time left, blue-grey near the e
   await ui.unmount()
 })
 
-test('the active session is marked by a lilac tint, outline and pin, never the word "(esta)"', async ($, on) => {
+test('the active session is marked by a lilac tint and outline (no pin), never the word "(esta)"', async ($, on) => {
   const list = SESSIONS.map(v => ({ ...v, isCurrent: v.id === 'a' }))
   let compact = false
   let place = 'painel'
@@ -696,7 +696,7 @@ test('the active session is marked by a lilac tint, outline and pin, never the w
     expect(drawn).toContain('"backgroundColor":"#a78bfa26"')
     expect(drawn).toContain('"borderColor":"#a78bfa"')
     expect(drawn).not.toContain('stroke-dasharray')
-    expect(drawn).toContain('"alt":"sessão atual"')
+    expect(drawn).not.toContain('"alt":"sessão atual"')
   }
   // Exactly one tinted row: the active session's.
   const full = (await views())[0] ?? ''
