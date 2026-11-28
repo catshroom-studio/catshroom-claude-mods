@@ -694,8 +694,8 @@ test('the active session is marked by a lilac tint, outline and pin, never the w
   for (const drawn of await views()) {
     expect(drawn).not.toContain('(esta)')
     expect(drawn).toContain('"backgroundColor":"#a78bfa26"')
-    expect(drawn).toContain('"alt":"contorno da sessão atual"')
-    expect(drawn).toContain('stroke-dasharray')
+    expect(drawn).toContain('"borderColor":"#a78bfa"')
+    expect(drawn).not.toContain('stroke-dasharray')
     expect(drawn).toContain('"alt":"sessão atual"')
   }
   // Exactly one tinted row: the active session's.

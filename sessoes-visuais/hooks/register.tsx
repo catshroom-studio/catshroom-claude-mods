@@ -258,17 +258,10 @@ function coolingColor(restMs: number): string {
 // state instead of competing with it. Still: it is a state, not an event.
 const HERE_TINT = '#a78bfa26'
 const HERE_LINE = '#a78bfa' // dashed outline around the active session's row
-// The desktop draws every Box border solid, so the dashed outline is an SVG
-// stretched under the row: no viewBox (nothing distorts), the rectangle sized by
-// CSS to the drawing, corners in real pixels. The terminal keeps its own dashed
-// border. The row's content sits in a positioned Box after it, so it paints (and
-// takes clicks) above the frame.
-const OUTLINE_SVG =
-  '<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">' +
-  '<rect x="0.75" y="0.75" rx="9" ry="9" style="width:calc(100% - 1.5px);height:calc(100% - 1.5px)"' +
-  ' fill="none" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="5 4"/>' +
-  '</svg>'
-
+// The active session's outline: the desktop draws Box borders solid (a dashed
+// SVG frame cannot be stretched to the row: an SVG image with no fixed size is
+// drawn at 300x150), so it is a solid round lilac line there; the terminal draws
+// its own dashed border.
 // A map pin after the title: "you are here".
 const PIN_SVG =
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14 16" width="12" height="14">' +
@@ -970,27 +963,20 @@ export const register: Register = on => {
     const now = (await read($, nowAtom)) || Date.now()
     const open = (link: string, id: string) => openLink($, link, id)
     const short = (t: string, n: number) => ([...t].length > n ? `${[...t].slice(0, n - 1).join('')}…` : t)
-    // The dashed frame under the active session's row (desktop, mobile, editor).
-    const outline = () =>
-      Svg ? (
-        <Box position="absolute" top={0} left={0} right={0} bottom={0}>
-          <Svg source={OUTLINE_SVG} alt="contorno da sessão atual" />
-        </Box>
-      ) : null
     const here = (v: SessionView, el: RenderChildren) =>
-      !v.isCurrent ? (
-        el
-      ) : Svg ? (
-        <Box position="relative" backgroundColor={HERE_TINT} padding={1}>
-          {outline()}
-          <Box position="relative" flexDirection="row" gap={1} alignItems="center">
-            {el}
-          </Box>
-        </Box>
-      ) : (
-        <Box flexDirection="row" gap={1} alignItems="center" backgroundColor={HERE_TINT} borderStyle="dashed" borderColor={HERE_LINE}>
+      v.isCurrent ? (
+        <Box
+          flexDirection="row"
+          gap={1}
+          alignItems="center"
+          backgroundColor={HERE_TINT}
+          borderStyle={Svg ? 'round' : 'dashed'}
+          borderColor={HERE_LINE}
+        >
           {el}
         </Box>
+      ) : (
+        el
       )
     const pin = () => (Svg ? <Svg source={PIN_SVG} alt="sessão atual" width={12} height={14} /> : <Text color={HERE_LINE}>📍</Text>)
     const chip = (v: SessionView, children: RenderChildren) =>
@@ -1095,27 +1081,20 @@ export const register: Register = on => {
     const flame = () => (Svg ? <Svg source={synced(FLAME_SVG)} alt="aquecendo" width={12} height={14} /> : <Text>🔥</Text>)
     const ring = () => (Svg ? <Svg source={synced(RING_SVG)} alt="processando" width={14} height={14} /> : <Text color={C.green}>●</Text>)
     const askIcon = () => (Svg ? <Svg source={synced(ASK_SVG)} alt="precisa de você" width={18} height={18} /> : <Text color={C.ask} bold>?</Text>)
-    // The dashed frame under the active session's row (desktop, mobile, editor).
-    const outline = () =>
-      Svg ? (
-        <Box position="absolute" top={0} left={0} right={0} bottom={0}>
-          <Svg source={OUTLINE_SVG} alt="contorno da sessão atual" />
-        </Box>
-      ) : null
     const here = (v: SessionView, el: RenderChildren) =>
-      !v.isCurrent ? (
-        el
-      ) : Svg ? (
-        <Box position="relative" backgroundColor={HERE_TINT} padding={1}>
-          {outline()}
-          <Box position="relative" flexDirection="row" gap={1} alignItems="center">
-            {el}
-          </Box>
-        </Box>
-      ) : (
-        <Box flexDirection="row" gap={1} alignItems="center" backgroundColor={HERE_TINT} borderStyle="dashed" borderColor={HERE_LINE}>
+      v.isCurrent ? (
+        <Box
+          flexDirection="row"
+          gap={1}
+          alignItems="center"
+          backgroundColor={HERE_TINT}
+          borderStyle={Svg ? 'round' : 'dashed'}
+          borderColor={HERE_LINE}
+        >
           {el}
         </Box>
+      ) : (
+        el
       )
     const pin = () => (Svg ? <Svg source={PIN_SVG} alt="sessão atual" width={12} height={14} /> : <Text color={HERE_LINE}>📍</Text>)
     const list = await read($, sessionsAtom)
